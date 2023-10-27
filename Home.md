@@ -1,1 +1,1 @@
-Welcome to the klicker-react wiki!
+Welcome to the KlickerUZH Developer Documentation
