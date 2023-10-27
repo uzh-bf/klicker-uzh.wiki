@@ -1,7 +1,7 @@
-* Home
+* [Welcome](https://github.com/uzh-bf/klicker-uzh/wiki)
 * Setup
   * Local Development
   * Devcontainers
-* Deployment
-  * Docker Compose
-  * Kubernetes
+* [Deployment](https://github.com/uzh-bf/klicker-uzh/wiki/Deployment)
+  * [Docker Compose](https://github.com/uzh-bf/klicker-uzh/wiki/Docker-Compose)
+  * [Kubernetes](https://github.com/uzh-bf/klicker-uzh/wiki/Kubernetes)
