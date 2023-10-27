@@ -1,1 +1,1 @@
-Welcome to the KlickerUZH Developer Documentation
+Welcome to the KlickerUZH Developer Documentation.
