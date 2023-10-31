@@ -46,7 +46,7 @@ The steps for Linux/Windows are TBD, as there are currently no developments bein
 ## Environment Variables and Secrets
 
 - In `apps/backend-docker`: Copy `.env.template` to `.env`
-- In `apps/func*`: Copy `local.settings.template` to `local.settings.json` and fill in any missing values
+- In `apps/func-incoming-responses` and `apps/func-response-processor`: Copy `local.settings.template` to `local.settings.json` and fill in any missing values
 - Add required secrets as listed below to the Doppler environment (Add Secret > Import Secrets)
 
 ```
