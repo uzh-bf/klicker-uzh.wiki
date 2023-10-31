@@ -3,7 +3,7 @@
 - Install Doppler (https://docs.doppler.com/docs/install-cli) and create a new project/dev environment
 - Preferably: Install Volta (https://volta.sh/) for automated Node.js and NPM/PNPM package management
   - Mac: When using Volta, add `VOLTA_FEATURE_PNPM=1` to your `.zshrc`
-- Alternatively: Manually install Node.js 18 (https://nodejs.org/en/download) and PNPM 8 (https://pnpm.io/installation)
+- Alternatively: Manually install Node.js 20 (https://nodejs.org/en/download) and PNPM 8 (https://pnpm.io/installation)
 - Install either Podman (https://podman.io/docs/installation) or Docker (https://docs.docker.com/get-docker/)
 - Install Azurite in, e.g., VS Code (https://learn.microsoft.com/en-us/azure/storage/common/storage-use-azurite?tabs=visual-studio)
 - Create an Azure Service Bus Queue (https://learn.microsoft.com/en-us/azure/service-bus-messaging/service-bus-queues-topics-subscriptions)
