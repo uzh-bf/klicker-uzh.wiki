@@ -45,10 +45,27 @@ The steps for Linux/Windows are TBD, as there are currently no developments bein
 
 ## Environment Variables and Secrets
 
-- In `apps/auth` and `apps/frontend*`: Copy `.env.template` to `.env` and fill in the missing values
-- In `apps/func*`: Copy `local.settings.template` to `local.settings.json` and fill in the missing values
-- Add required secrets to the Doppler environment
+- In `apps/backend-docker`: Copy `.env.template` to `.env`
+- In `apps/func*`: Copy `local.settings.template` to `local.settings.json` and fill in any missing values
+- Add required secrets as listed below to the Doppler environment (Add Secret > Import Secrets)
 
-More details on variables TBD.
-
-## 
+```
+API_DOMAIN="api.klicker.com"
+APP_SECRET="abcd"
+AZUREWEBJOBSFEATUREFLAGS="EnableWorkerIndexing"
+AZUREWEBJOBSSTORAGE="UseDevelopmentStorage=true"
+COOKIE_DOMAIN=".klicker.com"
+CRON_TOKEN="abcd"
+DATABASE_URL="postgres://klicker:klicker@localhost:5432/klicker"
+FUNCTIONS_EXTENSION_VERSION="~4"
+FUNCTIONS_WORKER_PROCESS_COUNT="10"
+FUNCTIONS_WORKER_RUNTIME="node"
+NODE_ENV="development"
+REDIS_CACHE_HOST="localhost"
+REDIS_CACHE_PORT="6379"
+REDIS_HOST="localhost"
+REDIS_PORT="6379"
+SERVICE_BUS_CONNECTION_STRING="<FILL_IN>"
+SERVICE_BUS_QUEUE_NAME="<FILL_IN>"
+SHADOW_DATABASE_URL="postgres://klicker:klicker@localhost:5432/shadow"
+```
