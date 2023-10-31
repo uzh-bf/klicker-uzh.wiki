@@ -2,7 +2,7 @@
 
 - Install Doppler (https://docs.doppler.com/docs/install-cli) and create a new project/dev environment
 - Preferably: Install Volta (https://volta.sh/) for automated Node.js and NPM/PNPM package management
-  - Mac: When using Volta, add `VOLTA_FEATURE_PNPM=1` to your `.zshrc`
+  - Linux/Mac/WSL: When using Volta, add `VOLTA_FEATURE_PNPM=1` to your `.bashrc` or `.zshrc`
 - Alternatively: Manually install Node.js 20 (https://nodejs.org/en/download) and PNPM 8 (https://pnpm.io/installation)
 - Install either Podman (https://podman.io/docs/installation) or Docker (https://docs.docker.com/get-docker/)
 - Install Azurite in, e.g., VS Code (https://learn.microsoft.com/en-us/azure/storage/common/storage-use-azurite?tabs=visual-studio)
@@ -41,7 +41,7 @@ load anchor "port80" from "/etc/pf.anchors/com.klicker"
 ```
 - Mac: Run `sudo pfctl -ef /etc/pf.conf`
 
-The steps for Linux/Windows are TBD, as there are currently no developments being done on these operating systems.
+The steps for Linux/Windows are WIP, as there are currently no developments being done on these operating systems.
 
 ## Environment Variables and Secrets
 
@@ -69,3 +69,12 @@ SERVICE_BUS_CONNECTION_STRING="<FILL_IN>"
 SERVICE_BUS_QUEUE_NAME="<FILL_IN>"
 SHADOW_DATABASE_URL="postgres://klicker:klicker@localhost:5432/shadow"
 ```
+
+# Running KlickerUZH in Development Mode
+
+- Run the database and other required services using the `_run_app_dependencies.sh` (Podman) or `_d_run_app_dependencies.sh` (Docker) script
+- Install dependencies with PNPM using `pnpm install` in the root of the repository
+- Prepare the database schema and seed with initial data using `pnpm run prisma:setup`
+- Start the application in development mode using `npm run dev`
+
+The applications should then be accessible on the configured local domains (e.g., `manage.klicker.local`). If any issues occur, ensure the relevant preparations as described have been made. You can also check the Traefik proxy web interface for any errors on `localhost:8080`, or check whether an IP-based access returns any results (e.g., to `http://127.0.0.1:3002/`).
