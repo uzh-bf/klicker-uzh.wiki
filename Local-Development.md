@@ -1,16 +1,18 @@
 # Requirements
 
+- Clone the `https://github.com/uzh-bf/klicker-uzh` repository and checkout the `v3.1-dev` branch 
 - Install Doppler (https://docs.doppler.com/docs/install-cli) and create a new project/dev environment
 - Preferably: Install Volta (https://volta.sh/) for automated Node.js and NPM/PNPM package management
   - Linux/Mac/WSL: When using Volta, add `VOLTA_FEATURE_PNPM=1` to your `.bashrc` or `.zshrc`
 - Alternatively: Manually install Node.js 20 (https://nodejs.org/en/download) and PNPM 8 (https://pnpm.io/installation)
-- Install either Podman (https://podman.io/docs/installation) or Docker (https://docs.docker.com/get-docker/)
+- Install either Docker (https://docs.docker.com/get-docker/) or Rancher Desktop (https://github.com/rancher-sandbox/rancher-desktop)
+  - Docker is preferable if licensing allows (e.g., for student projects)
 - Install Azurite in, e.g., VS Code (https://learn.microsoft.com/en-us/azure/storage/common/storage-use-azurite?tabs=visual-studio)
 - Create an Azure Service Bus Queue (https://learn.microsoft.com/en-us/azure/service-bus-messaging/service-bus-queues-topics-subscriptions)
 
 # Initial Setup
 
-## Development Domains and Port-Forwarding
+## Development Domains
 
 The KlickerUZH runs on domains in local development (using localhost or IPs will cause many random issues with, e.g., Edu-ID log-in or cookie authentication). These domains need to be added to `/etc/hosts` such that they refer to the local machine and are not resolved through the internet.
 
@@ -25,7 +27,9 @@ The KlickerUZH runs on domains in local development (using localhost or IPs will
 127.0.0.1	func-response-processor.klicker.com
 ```
 
-To enable all the KlickerUZH services to be reachable in parallel, we access them through a Traefik proxy running in a container (see `docker-compose.yml`). The proxy expects traffic on port 8088 on the localhost, which is not optimal, as we want to use `manage.klicker.com` to access a site, not `manage.klicker.com:8088`. Therefore, port forwarding is being set-up from port 80 to port 8088 on localhost.
+## Podman-only: Port-Forwarding
+
+To enable all the KlickerUZH services to be reachable in parallel, we access them through a Traefik proxy running in a container (see `docker-compose.yml`). The proxy expects traffic on port 80 (Docker) or 8088 (Podman) on the localhost. The situation with Podman is not optimal, as we want to use `manage.klicker.com` to access a site, not `manage.klicker.com:8088`. Therefore, port forwarding is being set-up from port 80 to port 8088 on localhost.
 
 - Mac: Create a file at `/etc/pf.anchors/com.klicker.pf`
 ```
@@ -76,6 +80,6 @@ SHADOW_DATABASE_URL="postgres://klicker:klicker@localhost:5432/shadow"
 - Install dependencies with PNPM using `pnpm install` in the root of the repository
 - Prepare the database schema and seed with initial data using `pnpm run prisma:setup`
 - Start the Azurite emulator in VSCode using the `Azurite: Start` command
-- Start the application in development mode using `pnpm run dev`
+- Start the application in development mode using `pnpm run dev:offline` (will start everything except Azure functions) or `pnpm run dev`
 
 The applications should then be accessible on the configured local domains (e.g., `manage.klicker.com`). If any issues occur, ensure the relevant preparations as described have been made. You can also check the Traefik proxy web interface for any errors on `localhost:8080`, or check whether an IP-based access returns any results (e.g., to `http://127.0.0.1:3002/`).
