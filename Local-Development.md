@@ -10,6 +10,8 @@
   - Podman also works, but is more complicated in terms of setup (port forwarding)
 - Install Azurite in, e.g., VS Code (https://learn.microsoft.com/en-us/azure/storage/common/storage-use-azurite?tabs=visual-studio)
 - Create an Azure Service Bus Queue (https://learn.microsoft.com/en-us/azure/service-bus-messaging/service-bus-queues-topics-subscriptions)
+- Install Bun (https://bun.sh/docs/installation)
+  - No native binary for Windows, requires usage through WSL
 
 # Initial Setup
 
