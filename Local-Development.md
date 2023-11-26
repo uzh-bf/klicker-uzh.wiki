@@ -86,6 +86,6 @@ SHADOW_DATABASE_URL="postgres://klicker:klicker@localhost:5432/shadow"
 - Install dependencies with PNPM using `pnpm install` in the root of the repository
 - Prepare the database schema and seed with initial data using `pnpm run prisma:setup`
 - Start the Azurite emulator (e.g., in VSCode using the `Azurite: Start` command, or using the `azurite` CLI)
-- Start the application in development mode using `pnpm run dev:offline` (will start everything except Azure functions) or `pnpm run dev`
+- Start the application in development mode using `pnpm run dev` (will start everything and requires internet access and an Azure Service Bus configuration) or `pnpm run dev:offline` (will skip Azure functions and thus not require internet access or Azure Service Bus -> live quiz will not be able to process responses)
 
 The applications should then be accessible on the configured local domains (e.g., `manage.klicker.com`). If any issues occur, ensure the relevant preparations as described have been made. You can also check the Traefik proxy web interface for any errors on `localhost:8080`, or check whether an IP-based access returns any results (e.g., to `http://127.0.0.1:3002/`).
