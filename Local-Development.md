@@ -33,6 +33,8 @@ The KlickerUZH runs on domains in local development (using localhost or IPs will
 
 ## Podman-only: Port-Forwarding
 
+> Because of the intricacies of this setup step (it can, e.g., break with OS upgrades), we recommend using Docker and/or Rancher Desktop, if possible.
+
 To enable all the KlickerUZH services to be reachable in parallel, we access them through a Traefik proxy running in a container (see `docker-compose.yml`). The proxy expects traffic on port 80 (Docker) or 8088 (Podman) on the localhost. The situation with Podman is not optimal, as we want to use `manage.klicker.com` to access a site, not `manage.klicker.com:8088`. Therefore, port forwarding is being set-up from port 80 to port 8088 on localhost.
 
 - Mac: Create a file at `/etc/pf.anchors/com.klicker.pf`
