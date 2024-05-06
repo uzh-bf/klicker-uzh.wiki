@@ -36,7 +36,7 @@ The KlickerUZH runs on domains in local development (using localhost or IPs will
 127.0.0.1	func-response-processor.klicker.com
 ```
 
-## Podman-only: Port-Forwarding
+## Port-Forwarding (PODMAN ONLY - not required for Docker/Rancher)
 
 > Because of the intricacies of this setup step (it can, e.g., break with OS upgrades), we recommend using Docker and/or Rancher Desktop, if possible.
 
