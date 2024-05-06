@@ -1,18 +1,23 @@
 # Requirements
 
-- Clone the `https://github.com/uzh-bf/klicker-uzh` repository and checkout the `v3.1-dev` branch 
-- Install Doppler (https://docs.doppler.com/docs/install-cli) and create a new project/dev environment
-- Preferably: Install Volta (https://volta.sh/) for automated Node.js and NPM/PNPM package management
-  - Linux/Mac/WSL: When using Volta, add `VOLTA_FEATURE_PNPM=1` to your `.bashrc` or `.zshrc`
-- Alternatively: Manually install Node.js 20 (https://nodejs.org/en/download) and PNPM 8 (https://pnpm.io/installation)
-- Install either Docker (https://docs.docker.com/get-docker/) or Rancher Desktop (https://github.com/rancher-sandbox/rancher-desktop)
-  - Docker is preferable if licensing allows (e.g., for student projects)
-  - Rancher Desktop works well as an alternative to Docker (`brew install --cask rancher`, `brew install docker docker-compose docker-credential-helper`)
-  - Podman also works, but is more complicated in terms of setup (port forwarding)
-- Install Azurite in, e.g., VS Code (https://learn.microsoft.com/en-us/azure/storage/common/storage-use-azurite?tabs=visual-studio)
-- Create an Azure Service Bus Queue (https://learn.microsoft.com/en-us/azure/service-bus-messaging/service-bus-queues-topics-subscriptions)
-- Install Bun (https://bun.sh/docs/installation)
-  - No native binary for Windows, requires usage through WSL
+The following description of the development setup is mainly applicable for Mac / Linux platforms. Should you use Windows for development, we highly recommend using WSL / WSL2 (Windows Subsystem for Linux) to be able to run the same commands.
+
+* Clone the `https://github.com/uzh-bf/klicker-uzh` repository and checkout the development branch (currently `v3`).
+* Install Doppler (https://docs.doppler.com/docs/install-cli) and create a new project/dev environment.
+  * Once the Doppler environment has been set up, use `doppler login` to connect your local environment.
+* Preferably: Install Volta (https://volta.sh/) for automated Node.js and NPM/PNPM package management
+  * Linux/Mac/WSL: When using Volta, add `VOLTA_FEATURE_PNPM=1` to your `.bashrc` or `.zshrc`
+  * Alternatively: Manually install Node.js 20 (https://nodejs.org/en/download) and PNPM 8 (https://pnpm.io/installation)
+* Install either Docker (https://docs.docker.com/get-docker/) or Rancher Desktop (https://github.com/rancher-sandbox/rancher-desktop)
+  * Docker is preferable if licensing allows (e.g., for student projects)
+  * Rancher Desktop works well as an alternative to Docker (on MacOS: `brew install --cask rancher`, `brew install docker docker-compose docker-credential-helper`). If prompted, disable Kubernetes (not used in local development) and enable docker.
+  * When using Rancher on a Windows machine, install it directly on Windows and expose it through the corresponding setting to your WSL.
+  * Podman also works, but is more complicated in terms of setup (port forwarding)
+* Install PNPM for package management (https://pnpm.io/installation)
+* Install Bun (https://bun.sh/docs/installation)
+* Install Azure Function Tools (https://learn.microsoft.com/en-us/azure/azure-functions/functions-run-local)
+* Install Azurite in, e.g., VS Code (https://learn.microsoft.com/en-us/azure/storage/common/storage-use-azurite?tabs=visual-studio)
+* Create an Azure Service Bus Queue (https://learn.microsoft.com/en-us/azure/service-bus-messaging/service-bus-queues-topics-subscriptions)
 
 # Initial Setup
 
