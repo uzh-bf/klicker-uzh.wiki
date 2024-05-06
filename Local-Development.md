@@ -87,10 +87,12 @@ SHADOW_DATABASE_URL="postgres://klicker:klicker@localhost:5432/shadow"
 
 # Running KlickerUZH in Development Mode
 
-- Run the database and other required services using the `_run_app_dependencies.sh` (Podman) or `_d_run_app_dependencies.sh` (Docker) script
-- Install dependencies with PNPM using `pnpm install` in the root of the repository
-- Prepare the database schema and seed with initial data using `pnpm run prisma:setup`
-- Start the Azurite emulator (e.g., in VSCode using the `Azurite: Start` command, or using the `azurite` CLI)
-- Start the application in development mode using `pnpm run dev` (will start everything and requires internet access and an Azure Service Bus configuration) or `pnpm run dev:offline` (will skip Azure functions and thus not require internet access or Azure Service Bus -> live quiz will not be able to process responses)
+- Run the database and other required services using the `_run_app_dependencies.sh` (Docker/Rancher) script.
+- Install dependencies with PNPM using `pnpm install` in the root of the repository.
+- Prepare the database schema and seed with initial data using `pnpm run prisma:setup`. Ideally, open a separate terminal in the `packages/prisma` folder to run this command and continue using this terminal for database-related actions.
+- If you are setting up KlickerUZH for the first time, run `pnpm run build` on the top level to make sure that all packages are available.
+- For development of azure functions only: Start the Azurite emulator (e.g., in VSCode using the `Azurite: Start` command, or using the `azurite` CLI).
+- Start the application in development mode using `pnpm run dev` (will start everything and requires internet access and an Azure Service Bus configuration) or `pnpm run dev:offline` (will skip Azure functions and thus not require internet access or Azure Service Bus -> live quiz will not be able to process responses).
+- To visualize the database content during development, use `pnpm run prisma:studio` in the `packages/prisma` folder (available at `localhost:5555`)
 
-The applications should then be accessible on the configured local domains (e.g., `manage.klicker.com`). If any issues occur, ensure the relevant preparations as described have been made. You can also check the Traefik proxy web interface for any errors on `localhost:8080`, or check whether an IP-based access returns any results (e.g., to `http://127.0.0.1:3002/`).
+The applications should then be accessible on the configured local domains (e.g., `manage.klicker.com` - see list above). If any issues occur, ensure the relevant preparations as described have been made. You can also check the Traefik proxy web interface for any errors on `localhost:8080`, or check whether an IP-based access returns any results (e.g., to `http://127.0.0.1:3002/`).
