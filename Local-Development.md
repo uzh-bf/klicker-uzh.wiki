@@ -13,11 +13,10 @@ The following description of the development setup is mainly applicable for Mac 
   * Rancher Desktop works well as an alternative to Docker (on MacOS: `brew install --cask rancher`, `brew install docker docker-compose docker-credential-helper`). If prompted, disable Kubernetes (not used in local development) and enable docker.
   * When using Rancher on a Windows machine, install it directly on Windows and expose it through the corresponding setting to your WSL.
   * Podman also works, but is more complicated in terms of setup (port forwarding)
-* Install PNPM for package management (https://pnpm.io/installation)
-* Install Bun (https://bun.sh/docs/installation)
-* Install Azure Function Tools (https://learn.microsoft.com/en-us/azure/azure-functions/functions-run-local)
-* Install Azurite in, e.g., VS Code (https://learn.microsoft.com/en-us/azure/storage/common/storage-use-azurite?tabs=visual-studio)
-* Create an Azure Service Bus Queue (https://learn.microsoft.com/en-us/azure/service-bus-messaging/service-bus-queues-topics-subscriptions)
+* Install PNPM for package management (https://pnpm.io/installation), if not already installed through Volta
+* For Live Quiz Execution only: Install Azure Function Tools (https://learn.microsoft.com/en-us/azure/azure-functions/functions-run-local)
+* For Live Quiz Execution only: Install Azurite in, e.g., VS Code (https://learn.microsoft.com/en-us/azure/storage/common/storage-use-azurite?tabs=visual-studio)
+* For Live Quiz Execution only: Create an Azure Service Bus Queue (https://learn.microsoft.com/en-us/azure/service-bus-messaging/service-bus-queues-topics-subscriptions)
 
 # Initial Setup
 
