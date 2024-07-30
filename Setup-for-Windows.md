@@ -1,0 +1,5 @@
+- Install WSL2:
+  - Open PowerShell with administrative permissions
+  - Run `wsl --install` to install WSL2
+  - Reboot the system
+- ...
