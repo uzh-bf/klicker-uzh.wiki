@@ -95,3 +95,8 @@ SHADOW_DATABASE_URL="postgres://klicker:klicker@localhost:5432/shadow"
 - To visualize the database content during development, use `pnpm run prisma:studio` in the `packages/prisma` folder (available at `localhost:5555`)
 
 The applications should then be accessible on the configured local domains (e.g., `manage.klicker.com` - see list above). If any issues occur, ensure the relevant preparations as described have been made. You can also check the Traefik proxy web interface for any errors on `localhost:8080`, or check whether an IP-based access returns any results (e.g., to `http://127.0.0.1:3002/`).
+
+The seeded development users are:
+
+- manage.klicker.com -> use delegated login with username: lecturer, password: abcd 
+- pwa.klicker.com -> username: testuser1, password: abcd
