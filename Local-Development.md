@@ -48,7 +48,7 @@ The KlickerUZH runs on domains in local development (using localhost or IPs will
 ## Environment Variables and Secrets
 
 - In `apps/backend-docker`: Copy `.env.template` to `.env`
-- In `apps/func-incoming-responses` and `apps/func-response-processor`: Copy `local.settings.template` to `local.settings.json` and fill in any missing values
+- For Live Quiz Execution only: In `apps/func-incoming-responses` and `apps/func-response-processor`: Copy `local.settings.template` to `local.settings.json` and fill in any missing values
 - Add required secrets as listed below to the Doppler environment (Add Secret > Import Secrets)
 
 ```
