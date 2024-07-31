@@ -27,6 +27,7 @@ The following description of the development setup is mainly applicable for Mac 
   - Reboot the system and, if applicable, follow the steps to finalize WSL installation (username/password, etc.)
 - Open WSL using `Terminal` and by typing `wsl`
 - Add some missing dependencies to work with Docker inside WSL using `sudo apt install libsecret-1-0 gnome-keyring`
+- In a new terminal outside of WSL, get the local IP address of your WSL environment using `wsl -d Ubuntu hostname -I`. This will return a list of IP addresses, of which you should need the first.
 
 ## Development Domains
 
@@ -42,7 +43,7 @@ The KlickerUZH runs on domains in local development (using localhost or IPs will
 127.0.0.1	func-responses.klicker.com
 127.0.0.1	func-response-processor.klicker.com
 ```
-- Windows with WSL: Add the same entries to `C:\Windows\System32\drivers\etc\hosts` using an editor with administrative access (e.g., open Notepad with right-click, "Run as administrator", then open the hosts file
+- Windows with WSL: Add the entries but using your WSL IP address instead of 127.0.0.1 to `C:\Windows\System32\drivers\etc\hosts` using an editor with administrative access (e.g., open Notepad with right-click, "Run as administrator", then open the hosts file
 
 ## Environment Variables and Secrets
 
