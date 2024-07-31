@@ -43,7 +43,7 @@ The KlickerUZH runs on domains in local development (using localhost or IPs will
 127.0.0.1	func-responses.klicker.com
 127.0.0.1	func-response-processor.klicker.com
 ```
-- Windows with WSL: Add the entries but using your WSL IP address instead of 127.0.0.1 to `C:\Windows\System32\drivers\etc\hosts` using an editor with administrative access (e.g., open Notepad with right-click, "Run as administrator", then open the hosts file
+- Windows with WSL: Add the entries to `C:\Windows\System32\drivers\etc\hosts` using an editor with administrative access (e.g., open Notepad with right-click, "Run as administrator", then open the hosts file, edit, and save.
 
 ## Environment Variables and Secrets
 
