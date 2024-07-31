@@ -92,4 +92,4 @@ The seeded development users are:
 
 # Troubleshooting
 
-- WSL: If the applications are not reachable due to a gateway error, make sure that the IP address used in `util/traefik/rules_wsl.yaml` corresponds to the internal IP address of your WSL environment. If you are not sure, check using a terminal with the command `wsl -d Ubuntu hostname -I`.
+- WSL: If the applications are not reachable due to a gateway error, make sure that the IP address used in `util/traefik/rules_wsl.yaml` corresponds to the internal IP address of your WSL environment. If you are not sure, check using a terminal with the command `wsl -d Ubuntu hostname -I`. The email used in Traefik rules should correspond to the first IP listed in the output of the command.
