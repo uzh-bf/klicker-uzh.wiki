@@ -89,3 +89,7 @@ The seeded development users are:
 
 - manage.klicker.com -> use delegated login with username: lecturer, password: abcd 
 - pwa.klicker.com -> username: testuser1, password: abcd
+
+# Troubleshooting
+
+- WSL: If the applications are not reachable due to a gateway error, make sure that the IP address used in `util/traefik/rules_wsl.yaml` corresponds to the internal IP address of your WSL environment. If you are not sure, check using a terminal with the command `wsl -d Ubuntu hostname -I`.
