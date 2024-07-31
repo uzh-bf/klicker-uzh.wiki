@@ -8,17 +8,24 @@ The following description of the development setup is mainly applicable for Mac 
 * Preferably: Install Volta (https://volta.sh/) for automated Node.js and NPM/PNPM package management
   * Linux/Mac/WSL: When using Volta, add `VOLTA_FEATURE_PNPM=1` to your `.bashrc` or `.zshrc`
   * Alternatively: Manually install Node.js 20 (https://nodejs.org/en/download) and PNPM 8 (https://pnpm.io/installation)
-* Install either Docker (https://docs.docker.com/get-docker/) or Rancher Desktop (https://github.com/rancher-sandbox/rancher-desktop)
+* Install either Docker Desktop (https://docs.docker.com/get-docker/) or Rancher Desktop (https://github.com/rancher-sandbox/rancher-desktop)
   * Docker is preferable if licensing allows (e.g., for student projects)
   * Rancher Desktop works well as an alternative to Docker (on MacOS: `brew install --cask rancher`, `brew install docker docker-compose docker-credential-helper`). If prompted, disable Kubernetes (not used in local development) and enable docker.
-  * When using Rancher on a Windows machine, install it directly on Windows and expose it through the corresponding setting to your WSL.
-  * Podman also works, but is more complicated in terms of setup (port forwarding)
-* Install PNPM for package management (https://pnpm.io/installation), if not already installed through Volta
+  * When using Rancher Desktop on a Windows machine, install it directly on Windows and expose it through the corresponding setting to your WSL.
 * For Live Quiz Execution only: Install Azure Function Tools (https://learn.microsoft.com/en-us/azure/azure-functions/functions-run-local)
 * For Live Quiz Execution only: Install Azurite in, e.g., VS Code (https://learn.microsoft.com/en-us/azure/storage/common/storage-use-azurite?tabs=visual-studio)
 * For Live Quiz Execution only: Create an Azure Service Bus Queue (https://learn.microsoft.com/en-us/azure/service-bus-messaging/service-bus-queues-topics-subscriptions)
 
 # Initial Setup
+
+## Windows - Subsystem for Linux
+
+- Install the Windows Subsystem for Linux:
+  - Open PowerShell with administrative permissions
+  - Run `wsl --install` to install WSL2
+  - Reboot the system and, if applicable, follow the steps to finalize WSL installation (username/password, etc.)
+- Open WSL using `Terminal` and by typing `wsl`
+- Add some missing dependencies to work with Docker inside WSL using `sudo apt install libsecret-1-0 gnome-keyring`
 
 ## Development Domains
 
@@ -34,28 +41,7 @@ The KlickerUZH runs on domains in local development (using localhost or IPs will
 127.0.0.1	func-responses.klicker.com
 127.0.0.1	func-response-processor.klicker.com
 ```
-
-## Port-Forwarding (PODMAN ONLY - not required for Docker/Rancher)
-
-> Because of the intricacies of this setup step (it can, e.g., break with OS upgrades), we recommend using Docker and/or Rancher Desktop, if possible.
-
-To enable all the KlickerUZH services to be reachable in parallel, we access them through a Traefik proxy running in a container (see `docker-compose.yml`). The proxy expects traffic on port 80 (Docker) or 8088 (Podman) on the localhost. The situation with Podman is not optimal, as we want to use `manage.klicker.com` to access a site, not `manage.klicker.com:8088`. Therefore, port forwarding is being set-up from port 80 to port 8088 on localhost.
-
-- Mac: Create a file at `/etc/pf.anchors/com.klicker.pf`
-```
-# Forward port 80 to 8088 for local domains
-rdr pass on lo0 inet proto tcp from any to self port 80 -> 127.0.0.1 port 8088
-rdr pass on en0 inet proto tcp from any to any port 80 -> 127.0.0.1 port 8088
-rdr pass on en1 inet proto tcp from any to any port 80 -> 127.0.0.1 port 8088
-```
-- Mac: Add the following lines to `/etc/pf.conf`
-```
-rdr-anchor "port80"
-load anchor "port80" from "/etc/pf.anchors/com.klicker"
-```
-- Mac: Run `sudo pfctl -ef /etc/pf.conf`
-
-The steps for Linux/Windows are WIP, as there are currently no developments being done on these operating systems.
+- Windows with WSL: Add the same entries to `C:\Windows\System32\drivers\etc\hosts` using an editor with administrative access (e.g., open Notepad with right-click, "Run as administrator", then open the hosts file
 
 ## Environment Variables and Secrets
 
@@ -86,13 +72,14 @@ SHADOW_DATABASE_URL="postgres://klicker:klicker@localhost:5432/shadow"
 
 # Running KlickerUZH in Development Mode
 
-- Run the database and other required services using the `_run_app_dependencies.sh` (Docker/Rancher) script.
+- Ensure that Docker Desktop or Rancher Desktop are running and configured correctly (`docker ps` should not return an error).
+- Run the database and other required services with Docker using the `./_run_app_dependencies.sh` script.
 - Install dependencies with PNPM using `pnpm install` in the root of the repository.
 - Prepare the database schema and seed with initial data using `pnpm run prisma:setup`. Ideally, open a separate terminal in the `packages/prisma` folder to run this command and continue using this terminal for database-related actions.
-- If you are setting up KlickerUZH for the first time, run `pnpm run build` on the top level to make sure that all packages are available.
-- For development of azure functions only: Start the Azurite emulator (e.g., in VSCode using the `Azurite: Start` command, or using the `azurite` CLI).
-- Start the application in development mode using `pnpm run dev` (will start everything and requires internet access and an Azure Service Bus configuration) or `pnpm run dev:offline` (will skip Azure functions and thus not require internet access or Azure Service Bus -> live quiz will not be able to process responses).
-- To visualize the database content during development, use `pnpm run prisma:studio` in the `packages/prisma` folder (available at `localhost:5555`)
+- If you are setting up KlickerUZH for the first time, run `pnpm run build` on the top level to make sure that all packages are available and can be built.
+- For development of Azure functions only (e.g., for Live Quiz Execution): Start the Azurite emulator (e.g., in VSCode using the `Azurite: Start` command, or using the `azurite` CLI).
+- Start the application in development mode using `pnpm run dev` (will start everything and requires internet access and an Azure Service Bus configuration) or `pnpm run dev:offline` (will skip Azure functions and thus not require internet access or Azure Service Bus, but the live quiz will not be able to process responses).
+- To visualize the database content during development, use `pnpm run prisma:studio` in the `packages/prisma` folder (available at `localhost:5555`) or access the database using a tool like DataGrip and using the connection string `postgres://klicker:klicker@localhost:5432/klicker`.
 
 The applications should then be accessible on the configured local domains (e.g., `manage.klicker.com` - see list above). If any issues occur, ensure the relevant preparations as described have been made. You can also check the Traefik proxy web interface for any errors on `localhost:8080`, or check whether an IP-based access returns any results (e.g., to `http://127.0.0.1:3002/`).
 
