@@ -5,6 +5,7 @@ The following description of the development setup is mainly applicable for Mac 
 * Clone the `https://github.com/uzh-bf/klicker-uzh` repository and checkout the development branch (currently `v3`).
 * Install Doppler (https://docs.doppler.com/docs/install-cli) and create a new project/dev environment.
   * Once the Doppler environment has been set up, use `doppler login` to connect your local environment.
+  * Run `doppler setup` and to link the repository folder to your matching Doppler project
 * Preferably: Install Volta (https://volta.sh/) for automated Node.js and NPM/PNPM package management
   * Linux/Mac/WSL: When using Volta, add `VOLTA_FEATURE_PNPM=1` to your `.bashrc` or `.zshrc`
   * Alternatively: Manually install Node.js 20 (https://nodejs.org/en/download) and PNPM 8 (https://pnpm.io/installation)
