@@ -72,6 +72,45 @@ SERVICE_BUS_QUEUE_NAME="<FILL_IN>"
 SHADOW_DATABASE_URL="postgres://klicker:klicker@localhost:5432/shadow"
 ```
 
+# HTTPS Setup with mkcert and Traefik (for HTTP/2 Support)
+To enable HTTP/2 for GraphQL subscriptions with distinct connection mode, you need to set up HTTPS locally using trusted certificates:
+
+1. Install mkcert:
+```bash 
+# macOS
+brew install mkcert nss
+
+# Linux (Debian/Ubuntu)
+sudo apt install libnss3-tools
+curl -JLO "https://dl.filippo.io/mkcert/latest?for=linux/amd64"
+chmod +x mkcert-v*-linux-amd64
+sudo cp mkcert-v*-linux-amd64 /usr/local/bin/mkcert
+
+# Windows (with Chocolatey)
+choco install mkcert
+```
+
+2. Install the local CA and generate certificates:
+```bash
+# Install the local CA into system trust stores
+mkcert -install
+
+# Create a directory for the certificates (if it doesn't exist)
+mkdir -p util/traefik/ssl
+
+# Generate certificates for klicker.com and subdomains
+cd util/traefik/ssl
+mkcert klicker.com "*.klicker.com"
+
+# Verify certificate files were created
+ls -la
+# You should see:
+# - klicker.com+1.pem (certificate)
+# - klicker.com+1-key.pem (private key)
+```
+
+No configuration changes are needed for Traefik, as the configuration is already prepared in the repository. The certificates will be automatically picked up when you start the dependencies using the provided scripts.
+
 # Running KlickerUZH in Development Mode
 
 - Ensure that Docker Desktop or Rancher Desktop are running and configured correctly (`docker ps` should not return an error).
