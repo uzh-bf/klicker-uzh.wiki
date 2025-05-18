@@ -93,6 +93,7 @@ choco install mkcert
 2. Install the local CA and generate certificates:
 ```bash
 # Install the local CA into system trust stores
+# In case the system ask for 'Enter Password or Pin for "NSS Certificate DB":', enter your browser keychain password (e.g. Firefox)
 mkcert -install
 
 # Create a directory for the certificates (if it doesn't exist)
