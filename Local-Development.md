@@ -8,7 +8,7 @@ The following description of the development setup is mainly applicable for Mac 
   * Run `doppler setup` and to link the repository folder to your matching Doppler project
 * Preferably: Install Volta (https://volta.sh/) for automated Node.js and NPM/PNPM package management
   * Linux/Mac/WSL: When using Volta, add `VOLTA_FEATURE_PNPM=1` to your `.bashrc` or `.zshrc`
-  * Alternatively: Manually install Node.js 20 (https://nodejs.org/en/download) and PNPM 8 (https://pnpm.io/installation)
+  * Alternatively: Manually install Node.js 20 (https://nodejs.org/en/download) and PNPM 9 (https://pnpm.io/installation)
 * Install either Docker Desktop (https://docs.docker.com/get-docker/) or Rancher Desktop (https://github.com/rancher-sandbox/rancher-desktop)
   * Docker is preferable if licensing allows (e.g., for student projects)
   * Rancher Desktop works well as an alternative to Docker (on MacOS: `brew install --cask rancher`, `brew install docker docker-compose docker-credential-helper`). If prompted, disable Kubernetes (not used in local development) and enable docker.
