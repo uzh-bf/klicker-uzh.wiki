@@ -115,7 +115,7 @@ No configuration changes are needed for Traefik, as the configuration is already
 # Running KlickerUZH in Development Mode
 
 - Ensure that Docker Desktop or Rancher Desktop are running and configured correctly (`docker ps` should not return an error).
-- Run the database and other required services with Docker using the `./_run_app_dependencies.sh` script for Mac/Linux, and the `./_run_app_dependencies_wsl.sh` script for Windows using WSL.
+- Run the database and other required services with Docker using the `./_run_app_dependencies_macos.sh` script for Mac/Linux, and the `./_run_app_dependencies_wsl.sh` script for Windows using WSL.
 - Install dependencies with PNPM using `pnpm install` in the root of the repository.
 - Prepare the database schema and seed with initial data using `pnpm run prisma:setup`. Ideally, open a separate terminal in the `packages/prisma` folder to run this command and continue using this terminal for database-related actions.
 - If you are setting up KlickerUZH for the first time, run `pnpm run build` on the top level to make sure that all packages are available and can be built.
